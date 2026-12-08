@@ -98,7 +98,8 @@ class TestConfig:
         config = Config()
         
         assert isinstance(config.data_path, Path)
-        assert config.d3fend_json_file.endswith("d3fend-v1_3_0.json")
+        assert Path(config.d3fend_json_file).parent == config.data_path
+        assert Path(config.d3fend_json_file).is_file()
     
     def test_config_stix2_folders(self):
         """Test that STIX2 folder paths are configured"""
